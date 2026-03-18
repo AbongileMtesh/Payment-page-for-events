@@ -51,23 +51,100 @@ function selectPayment(method){
   event.currentTarget.classList.add("active");
 }
 
-// Ticket Cart logic
+// GLOBAL TICKET SETTINGS
+let MAX_TICKETS = 50;   // total available
+let MAX_PER_USER = 3;   // per person limit
+
+let ticketsRemaining = MAX_TICKETS;
+
 let ticketPrices = {standard:250};
 
+
+// UPDATE QUANTITY BUTTONS
 function updateQuantity(type, change){
+
   let input = document.getElementById(type+'Qty');
-  let newVal = parseInt(input.value) + change;
-  if(newVal<0) newVal=0;
+  let currentVal = parseInt(input.value);
+
+  let newVal = currentVal + change;
+
+  let errorMsg = document.getElementById("errorMsg");
+
+  // ❌ Rule 1: Cannot go below 1
+  if(newVal < 1){
+    newVal = 1;
+  }
+
+  // ❌ Rule 2: Max per user = 3
+  if(newVal > MAX_PER_USER){
+    errorMsg.innerText = "You can only purchase up to 3 tickets.";
+    return;
+  }
+
+  // ❌ Rule 3: Cannot exceed remaining tickets
+  if(newVal > ticketsRemaining){
+    errorMsg.innerText = "System issue: tickets sold out";
+    return;
+  }
+
+  // ✅ Clear error if valid
+  errorMsg.innerText = "";
+
   input.value = newVal;
+
   updateCart();
 }
 
+
+// UPDATE CART TOTALS
 function updateCart(){
-  let standardQty = parseInt(document.getElementById('standardQty').value)||0;
-//   let vipQty = parseInt(document.getElementById('vipQty').value)||0;
-   let totalTickets = standardQty 
-  let totalAmount = (standardQty*ticketPrices.standard) 
-  document.getElementById('totalTickets').innerText = totalTickets;
+
+  let qty = parseInt(document.getElementById('standardQty').value) || 0;
+
+  let totalAmount = qty * ticketPrices.standard;
+
+  document.getElementById('totalTickets').innerText = qty;
   document.getElementById('totalAmount').innerText = `R${totalAmount.toFixed(2)}`;
 }
 
+
+// 🔥 HANDLE PURCHASE (IMPORTANT)
+function nextStep(){
+
+  // IF ON TICKET STEP → reduce stock
+  if(currentStep === 1){
+
+    let qty = parseInt(document.getElementById('standardQty').value);
+
+    let errorMsg = document.getElementById("errorMsg");
+
+    // ❌ SOLD OUT CHECK
+    if(ticketsRemaining <= 0){
+      errorMsg.innerText = "System issue: tickets sold out";
+      return;
+    }
+
+    // ❌ Not enough tickets left
+    if(qty > ticketsRemaining){
+      errorMsg.innerText = "System issue: tickets sold out";
+      return;
+    }
+
+    // ✅ Reduce tickets
+    ticketsRemaining -= qty;
+
+    // Update display
+    document.getElementById("ticketsLeft").innerText = ticketsRemaining + " tickets left";
+
+    // Clear error
+    errorMsg.innerText = "";
+  }
+
+  // NORMAL STEP FLOW
+  if(currentStep < steps.length-1){
+    steps[currentStep].classList.remove("active");
+    currentStep++;
+    steps[currentStep].classList.add("active");
+    updateProgress();
+  }
+}
