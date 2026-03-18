@@ -1,0 +1,178 @@
+body{
+    font-family: 'Merriweather', sans-serif;
+    margin:0;
+    padding:0;
+    background:#f9f9f9;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding-top:50px;
+  }
+  
+  body::before{
+    content:"";
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background-image:url("picture/4 UJ@20_Background Patterns_Monotone.svg");
+    background-size:cover;
+    background-position:center;
+    filter:blur(6px);
+    transform:scale(1.05);
+    z-index:-1;
+  }
+  
+  .container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:90%;
+    max-width:900px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    text-align:center;
+  }
+  
+  .container img{max-height:100px; max-width:100px;}
+  h1{color:#000; margin-bottom:20px;}
+  
+  .back-btn{
+    background:none;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    color:#f26522;
+    font-weight:bold;
+    display:flex;
+    margin-bottom:10px;
+  }
+  
+  .project-summary{
+    background:#6D6E71;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+    color:#FFF;
+  }
+  
+  .progress-container{margin-bottom:25px;}
+  .progress-bar{
+    width:100%;
+    background:#ddd;
+    height:25px;
+    border-radius:20px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    background:#f26522;
+    height:100%;
+    width:20%;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    transition:0.4s;
+  }
+  
+  .step{display:none; animation:fade 0.4s ease;}
+  .step.active{display:block;}
+  
+  button{
+    background:#f26522;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    margin-top:15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+  }
+  button:hover{opacity:0.9;}
+  
+  select,input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+  }
+  
+  .checkbox{display:block; margin-top:10px; text-align:left;}
+  .celebration{margin-top:20px; font-size:20px; color:#f26522;}
+  
+  @keyframes fade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  
+  /* Ticket Cart */
+  .tickets-cart-wrapper{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:15px;
+  }
+  .tickets-list{flex:2; display:flex; flex-direction:column; gap:15px;}
+  .ticket-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border:2px solid #eee;
+    border-radius:10px;
+    background:white;
+    transition:0.3s;
+  }
+  .ticket-card:hover{border-color:#f26522;}
+  .ticket-info h3{margin:0; font-size:18px;}
+  .ticket-price{font-weight:bold; color:#f26522; margin-top:5px;}
+  .ticket-quantity{display:flex; align-items:center; gap:10px;}
+  .qty-btn{
+    background:#f26522; color:white; border:none;
+    font-size:20px; padding:5px 12px; border-radius:5px; cursor:pointer;
+  }
+  .qty-btn:hover{opacity:0.9;}
+  .ticket-quantity input{
+    width:50px; text-align:center; font-size:16px; padding:5px;
+    border-radius:5px; border:1px solid #ccc;
+  }
+  
+  .cart-summary{
+    flex:1;
+    background:#f7f7f7;
+    padding:20px;
+    border-radius:10px;
+    height:min-content;
+  }
+  .cart-summary h3{margin-top:0; margin-bottom:20px;}
+  .summary-line{display:flex; justify-content:space-between; margin-bottom:10px; font-weight:600;}
+  .summary-line.total{font-size:18px; margin-top:15px; color:#f26522;}
+  .continue-btn{width:100%; margin-top:20px; padding:15px; background:#f26522; color:white; border:none; font-weight:bold; font-size:16px; border-radius:8px; cursor:pointer;}
+  .continue-btn:hover{opacity:0.9;}
+  
+  .payment-methods{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+  }
+  .payment-option{
+    border:2px solid #eee;
+    padding:15px;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    justify-content:center;
+    transition:0.3s;
+    background:white;
+  }
+  .payment-option:hover{border-color:#f26522; transform:scale(1.03);}
+  .payment-option.active{border-color:#f26522; background:#fff3ed;}
+  
+  @media(max-width:768px){
+    .tickets-cart-wrapper{flex-direction:column;}
+  }
+
+  
